@@ -99,6 +99,16 @@ erDiagram
   TEXT blob_hash
   INTEGER synthetic
   INTEGER eval_item_id
+  INTEGER transcript_reviewed_at
+  TEXT transcript_reviewed_by
+  INTEGER anamnesis_reviewed_at
+  TEXT anamnesis_reviewed_by
+  INTEGER anamnesis_reviewed_version
+  INTEGER deferred_until
+  TEXT transcript_segments
+  TEXT transcript_edits
+  TEXT transcript_edits_base
+  INTEGER transcript_reviewed_edits
 }
 "notifications" {
   INTEGER id
@@ -525,7 +535,6 @@ erDiagram
   TEXT created_by
   INTEGER created_at
   TEXT experiment
-  INTEGER lease_until
 }
 "wizard_defs" {
   INTEGER id
@@ -768,7 +777,6 @@ erDiagram
   TEXT payload
   TEXT source
   INTEGER ts
-  INTEGER not_before
 }
 "orchestration_node_runs" {
   TEXT run_id PK
@@ -790,17 +798,4 @@ erDiagram
   INTEGER created_at
   INTEGER updated_at
   INTEGER tenant_id
-}
-"outbox" {
-  TEXT id PK
-  TEXT kind
-  TEXT payload
-  TEXT status
-  INTEGER attempts
-  INTEGER next_attempt_at
-  INTEGER claimed_until
-  TEXT error
-  INTEGER tenant_id
-  INTEGER created_at
-  INTEGER updated_at
 }
