@@ -1,6 +1,7 @@
 {
 	"title": "Tables",
 	"pages": [
-		"appointments"
+		"appointments",
+		"calendar_connections"
 	]
 }

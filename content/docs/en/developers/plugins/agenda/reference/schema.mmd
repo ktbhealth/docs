@@ -20,3 +20,17 @@ erDiagram
   INTEGER created_at
   INTEGER updated_at
 }
+"calendar_connections" {
+  INTEGER id
+  TEXT owner_id
+  INTEGER tenant_id FK
+  TEXT provider
+  TEXT external_calendar_id
+  TEXT external_account_id
+  TEXT credential_ref
+  TEXT status
+  TEXT sync_token
+  INTEGER last_sync_at
+  INTEGER created_at
+  INTEGER updated_at
+}
