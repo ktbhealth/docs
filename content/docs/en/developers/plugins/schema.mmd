@@ -40,6 +40,7 @@ erDiagram
 "pages" }o--o| "layouts" : "FOREIGN KEY (layout_id) REFERENCES layouts (id) ON UPDATE NO ACTION ON DELETE NO ACTION MATCH NONE"
 "pages" }o--o| "schemas" : "FOREIGN KEY (search_schema_id) REFERENCES schemas (id) ON UPDATE NO ACTION ON DELETE NO ACTION MATCH NONE"
 "pages" }o--o| "rich_text" : "FOREIGN KEY (rich_text_id) REFERENCES rich_text (id) ON UPDATE NO ACTION ON DELETE NO ACTION MATCH NONE"
+"calendar_connections" }o--o| "groups" : "FOREIGN KEY (tenant_id) REFERENCES groups (id) ON UPDATE NO ACTION ON DELETE SET NULL MATCH NONE"
 
 "patients" {
   INTEGER id
@@ -535,6 +536,7 @@ erDiagram
   TEXT created_by
   INTEGER created_at
   TEXT experiment
+  INTEGER lease_until
 }
 "wizard_defs" {
   INTEGER id
@@ -777,6 +779,7 @@ erDiagram
   TEXT payload
   TEXT source
   INTEGER ts
+  INTEGER not_before
 }
 "orchestration_node_runs" {
   TEXT run_id PK
@@ -798,4 +801,31 @@ erDiagram
   INTEGER created_at
   INTEGER updated_at
   INTEGER tenant_id
+}
+"outbox" {
+  TEXT id PK
+  TEXT kind
+  TEXT payload
+  TEXT status
+  INTEGER attempts
+  INTEGER next_attempt_at
+  INTEGER claimed_until
+  TEXT error
+  INTEGER tenant_id
+  INTEGER created_at
+  INTEGER updated_at
+}
+"calendar_connections" {
+  INTEGER id
+  TEXT owner_id
+  INTEGER tenant_id FK
+  TEXT provider
+  TEXT external_calendar_id
+  TEXT external_account_id
+  TEXT credential_ref
+  TEXT status
+  TEXT sync_token
+  INTEGER last_sync_at
+  INTEGER created_at
+  INTEGER updated_at
 }
